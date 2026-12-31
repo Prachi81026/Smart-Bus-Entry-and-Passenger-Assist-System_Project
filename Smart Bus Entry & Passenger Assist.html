@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Bus Entry &amp; Passenger Assist</title>
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22Smart%20Bus%20Entry%20%26%20Passenger%20Assist%22%2C%20%22short_name%22%3A%20%22SmartBus%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23141C33%22%2C%20%22theme_color%22%3A%20%22%23141C33%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAN1klEQVR4nO3du44dVRqA0eORJSQkMpM5mtiZX4hoUgLzGBCQTsRDEU80GSESkiMTWM20mXa7T3dX7cu3VjoX79O1919f1WnDi1ev3364AAAp/xi9AADgfAIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABD0cvQCONevP301egnAxN68ez96CZzkxavXbz%2BMXgTHccMHnkIQ7EsAbMhNHziCGNiLANiEmz5wJjGwPgGwODd%2BYCQhsC4BsCg3fmAmQmA9/hrggtz8gdmYS%2BvxBmAhDhiwAm8D1uANwCLc/IFVmFdrEAALcJiA1Zhb8/MVwMQcIGAHvhKYkzcAk3LzB3Zhns1JAEzIYQF2Y67NRwBMxiEBdmW%2BzUUAAECQAJiIOgZ2Z87NQwBMwqEAKsy7OQiACTgMQI25N54AAIAgATCYCgaqzL%2BxBMBANj9QZw6OIwAAIEgADKJ6AT4yD8cQAAAQJAAGULsAnzIXzycAACBIAABAkAA4mddcAHczH88lAAAgSAAAQNCLV6/ffhi9iIrZX2%2B9efd%2B9BK2N/seuFzsgzOssA9GsgfP8XL0AhjLQTvX7Z/3TDcB%2B%2BBcs%2B4DWnwFEGbojzXLz3%2BWdVT5%2BTOKNwBBBs48bq7FiKdA%2B2AeI/cBXd4AnGSWg23oz%2Bns62IfzMl1%2BWiWebk7ARBiuMztrOtjH8zN9eEsAgAAggRAhKeKNRx9neyDNbhOnEEABBgmaznqetkHa3G9OJoAAIAgAQAAQQJgc14jrum5r5t9sCbXjSMJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQANvfrT1%2BNXgKP8NzXzT5Yk%2BvGkQQAAAQJAAAIEgABXiOu5ajrZR%2BsxfXiaAIgwjBZw9HXyT5Yg%2BvEGQQAAAQJgBBPFXM76/rYB3NzfTiLAIgxXOZ09nWxD%2BbkunCml6MXwPluhsybd%2B8Hr4SRA98%2BmIcbPyN4AxBm6Iw1y89/lnVU%2BfkzijcAcbeHjyfB48067O2Dc826D2gRAPzFUOJysQ%2BgwlcAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQLgJG/evR%2B9BIAlmJfnEAAAECQAACBIAABAkAA4ke%2B1AO5nTp5HAABAkAAAgCABcDKvtwDuZj6eSwAAQJAAAIAgATCA11wAnzIXzycAACBIAAyidgE%2BMg/HeDl6Aezpn//674P/u//59%2BsDVwLzck4Y6cWr128/jF5E2a8/fTV6CU92zRB7KMOO3Tgnd/P0P44AmMCqEXDEQPu7HQYcbc7J57n5j%2BUrAK5yxjD73J%2B36pCjxzlhBd4ATGL2twBnD7T7GHDMyjl5OE//4/lbAJOY%2BTDMNNQul/nWA5fLfPtytvXcNvO8K/EGYDIzvQmYeYDcmP0ph/05J9dx85%2BHNwDcaYWhdrmss072tMr%2BW2WdnEsATGaGOl5tWKy2Xvaw2r6bYb0zzDf%2BRwBMaOQhmWFIPMaq62ZNq%2B63ket285%2BPAJjUiMOy6lC7sfr6WcPq%2B2zE%2Bt385%2BSXABdwxi8Grj7UbpvpF57Yi3NyHTf%2BuXkDsICjD9FOQ%2B1y2e/zMIfd9tXRn8fNf34CYBFHHabdhtqNXT8XY%2By6n476XG7%2Ba/AVwIKe6yuBXYfabb4O4Kmck4dz41%2BLNwALeo5DVhhql0vnc3KMyv55js/p5r8e/zKgRd0ctpn%2ByYFAjxv/unwFsIlrQqDyVHObrwK4lnNyPzf%2B9QmADd0XA8WhdkME8FDOyd3c9PfiK4AN3T6kviIAnsJNf1/eAIT88ftvp/%2BZP/78y2f/sx%2B%2B/%2B60ddzwFoAvGfH0P9s5%2Bfqbb0//MzmfAAg5KwDuG2afc9aQM9j4EufEOakQACFHD7bHDLS/O3rAGWx8iXPinFT45wBErDDUnvP/53NGfA3COpyTj5yTBgHAkz33MDp6uMEIzgmzEQABR9b8UUPoyOHm6Ya7OCefck72JwB4tKOfQDzhsAPnhFkJAB7lrKFjuLEy54SZCQAACBIAXO3spw1PN6zIOWF2AmBzfpHnbn4u3GY/3M3PZW8CAACCBABXGfWa0etNVuKcsAIBAABBAgAAggQAAAQJAAAIEgAAECQAACBIAHCVH77/LvXnwmM4J6xAAABAkADY3NfffDt6CVPyc%2BE2%2B%2BFufi57EwBc7ezXjF5rsiLnhNkJAAAIEgA8yllPG55qWJlzwswEAI929NAx1NiBc8KsBEDAkb/Ic9TwOXKo%2BcUm7uKcfMo52Z8A4Mmeewh5omFHzgmzEQARR9f8cw2jo4eapxru45x85Jw0vHj1%2Bu2H0YvgHH/8/tspf86PP/9y9f/mrKcZg40vcU6ckwoBEHLWYLvtviE34hWmwcaXOCfOSYUAiBkx3GZhqPFQzgkFfgcAAIIEQEy17qufm8ep7pfq564SAEG1Q177vDyP2r6pfV4EAAAkCYCoSu1XPifHqOyfyufkUwIgbPdDv/vn4xy776PdPx%2BfJwDidj38u34uxth1P%2B36uXgYAcB2Q2C3z8McdttXu30ericAuFwu%2BwyDXT4Hc9plf%2B3yOXgaAcBfVh8Kq6%2BfNay%2Bz1ZfP89HAPCJVYfDqutmTavut1XXzTEEAP9ntSGx2nrZw2r7brX1cjwBwJ1WGRarrJM9rbL/Vlkn53o5egHM62ZozPhvRjPQmIVzwqq8AeCLZhsis60HLpf59uVs62E%2B3gDwIDM85RhozM45YSUCgKvcHi5nDDnDjBU5J6xAAPBoRz7tGGjswjlhVgKAJ7trCF0z7AwxCpwTZiMAOIRhBV/mnDCSvwUAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAoD8BaTl0DsLwufoAAAAASUVORK5CYII%3D%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/png%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="data:image/png;base64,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pxru45x85Jw0vHj1+u2H0YvgHH/8/tspf86PP/9y9f/mrKcZg40vcU6ckwoBEHLWYLvtviE34hWmwcaXOCfOSYUAiBkx3GZhqPFQzgkFfgcAAIIEQEy17qufm8ep7pfq564SAEG1Q177vDyP2r6pfV4EAAAkCYCoSu1XPifHqOyfyufkUwIgbPdDv/vn4xy776PdPx+fJwDidj38u34uxth1P+36uXgYAcB2Q2C3z8McdttXu30ericAuFwu+wyDXT4Hc9plf+3yOXgaAcBfVh8Kq6+fNay+z1ZfP89HAPCJVYfDqutmTavut1XXzTEEAP9ntSGx2nrZw2r7brX1cjwBwJ1WGRarrJM9rbL/Vlkn53o5egHM62ZozPhvRjPQmIVzwqq8AeCLZhsis60HLpf59uVs62E+3gDwIDM85RhozM45YSUCgKvcHi5nDDnDjBU5J6xAAPBoRz7tGGjswjlhVgKAJ7trCF0z7AwxCpwTZiMAOIRhBV/mnDCSvwUAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAoD8BaTl0DsLwufoAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SmartBus">
+<meta name="theme-color" content="#141C33">
+
+<style>
+:root{
+  --navy:#141C33; --surface:#1D2745; --surface2:#25315A;
+  --mustard:#E8A93A; --teal:#2BA84A; --red:#E5484D; --paper:#F3EFE4;
+  --muted:#93A0C4; --line:#324070;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--navy);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100%}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header.top{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+header.top h1{margin:0;font-size:17px;letter-spacing:.2px}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.modeswitch{display:flex;margin:14px 20px 0;background:var(--surface);border-radius:10px;padding:3px;gap:3px}
+.modeswitch button{flex:1;padding:9px 0;border:none;border-radius:8px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.modeswitch button.active{background:var(--mustard);color:#1a1305}
+main{flex:1;padding:18px 20px 90px;overflow-x:hidden}
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--mustard);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.balance{font-size:30px;font-weight:700;margin:2px 0}
+.sub{color:var(--muted);font-size:12.5px}
+button.primary{background:var(--mustard);color:#1a1305;border:none;border-radius:10px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--paper);border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer}
+button.small{padding:8px 12px;font-size:12.5px;border-radius:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.status-pill.paid{background:rgba(43,168,74,.18);color:#5ADB7E}
+.status-pill.unpaid{background:rgba(229,72,77,.18);color:#FF8B8E}
+.status-pill.idle{background:rgba(147,160,196,.18);color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.stoplist{list-style:none;margin:0;padding:0}
+.stoplist li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.stoplist li:last-child{border:none}
+.stoplist li.done{color:var(--muted);text-decoration:line-through}
+.stoplist li.now{color:var(--mustard);font-weight:700}
+.stoplist .marker{width:9px;height:9px;border-radius:50%;background:var(--line);flex-shrink:0}
+.stoplist li.now .marker{background:var(--mustard);box-shadow:0 0 0 4px rgba(232,169,58,.22)}
+.stoplist li.done .marker{background:var(--teal)}
+.led{background:#0A0F1E;border:1px solid var(--line);border-radius:8px;padding:12px;font-family:monospace;color:#7CF29C;font-size:14px;letter-spacing:.5px}
+.led .small{color:#4c7a5a;font-size:11px;display:block;margin-top:4px}
+.tabs-bottom{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs-bottom button{flex:1;background:none;border:none;color:var(--muted);font-size:11px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs-bottom button.active{color:var(--mustard)}
+.tabs-bottom .ic{font-size:17px}
+.tx{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.tx:last-child{border:none}
+.tx .amt.plus{color:#5ADB7E}
+.tx .amt.minus{color:var(--paper)}
+.overlay{position:fixed;inset:0;background:rgba(8,11,22,.72);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.overlay.show{display:flex}
+.sheet{width:100%;max-width:480px;background:var(--surface2);border-radius:18px 18px 0 0;padding:20px;border-top:1px solid var(--line)}
+.sheet h3{margin:0 0 4px}
+.paymethod{display:flex;gap:10px;margin:14px 0}
+.paymethod button{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 8px;color:var(--paper);cursor:pointer;font-size:12.5px}
+.paymethod button .ic{display:block;font-size:20px;margin-bottom:6px}
+.paymethod button.sel{border-color:var(--mustard);background:rgba(232,169,58,.1)}
+.wrist{background:#0A0F1E;border-radius:16px;padding:22px;text-align:center;border:1px solid var(--line)}
+.wrist .face{width:74px;height:74px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:.25s}
+.wrist .face.paid{background:rgba(43,168,74,.22);box-shadow:0 0 0 10px rgba(43,168,74,.09)}
+.wrist .face.unpaid{background:rgba(229,72,77,.22);box-shadow:0 0 0 10px rgba(229,72,77,.09)}
+.wrist .face.idle{background:rgba(147,160,196,.14)}
+.count{font-size:30px;font-weight:700}
+.logrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.logrow:last-child{border:none}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:700}
+.badge.paid{background:rgba(43,168,74,.18);color:#5ADB7E}
+.badge.unpaid{background:rgba(229,72,77,.18);color:#FF8B8E}
+.hint{color:var(--muted);font-size:12px;line-height:1.5}
+.empty{color:var(--muted);font-size:13px;padding:14px 0;text-align:center}
+input[type=text]{width:100%;background:#0A0F1E;border:1px solid var(--line);border-radius:8px;color:var(--paper);padding:10px 12px;font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>🚌 Smart Bus Entry &amp; Passenger Assist</h1>
+    <p>Salt Lake Sector V route · prototype simulation</p>
+  </header>
+  <div class="modeswitch">
+    <button id="modePass" class="active">Passenger App</button>
+    <button id="modeCond">Conductor Unit</button>
+  </div>
+  <main>
+
+    <!-- PASSENGER VIEWS -->
+    <div id="p-home" class="view pview active">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="sub">Boarding status</div>
+            <div id="boardStatusPill" class="status-pill idle" style="margin-top:6px"><span class="dot"></span> Not boarded</div>
+          </div>
+          <button class="primary" id="btnBoard">Board Bus</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Wallet</h2>
+        <div class="balance" id="walletBalHome">₹0</div>
+        <div class="sub">Smartphone / UPI payment mode</div>
+      </div>
+      <div class="card">
+        <h2>RFID Card</h2>
+        <div class="row">
+          <div><div class="balance" id="rfidBalHome" style="font-size:22px">₹0</div><div class="sub">Prepaid card balance</div></div>
+          <span class="sub">💳</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Cash trips recorded</h2>
+        <div id="cashCount" class="sub">0 exact-cash trips this session</div>
+      </div>
+    </div>
+
+    <div id="p-journey" class="view pview">
+      <div class="card">
+        <h2>Live journey</h2>
+        <div class="led" id="ledBox">STANDING BY<span class="small">Board the bus to start journey assist</span></div>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:10px"><h2 style="margin:0">Route: Salt Lake Sector V</h2>
+          <button class="ghost small" id="btnNextStop" disabled>Next stop ▸</button>
+        </div>
+        <ul class="stoplist" id="stopList"></ul>
+      </div>
+    </div>
+
+    <div id="p-wallet" class="view pview">
+      <div class="card">
+        <h2>Wallet</h2>
+        <div class="balance" id="walletBalMain">₹0</div>
+        <div class="grid3" style="margin-top:12px">
+          <button class="ghost small" data-topup="100">+₹100</button>
+          <button class="ghost small" data-topup="200">+₹200</button>
+          <button class="ghost small" data-topup="500">+₹500</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Transaction history</h2>
+        <div id="txList"><div class="empty">No transactions yet</div></div>
+      </div>
+    </div>
+
+    <div id="p-rfid" class="view pview">
+      <div class="card">
+        <h2>RFID card</h2>
+        <div class="balance" id="rfidBalMain">₹0</div>
+        <div class="sub" id="rfidActive">Card status: active</div>
+        <div class="grid3" style="margin-top:12px">
+          <button class="ghost small" data-rfidtopup="100">+₹100</button>
+          <button class="ghost small" data-rfidtopup="200">+₹200</button>
+          <button class="ghost small" data-rfidtopup="500">+₹500</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Card history</h2>
+        <div id="rfidLog"><div class="empty">No card activity yet</div></div>
+      </div>
+    </div>
+
+    <div id="p-trips" class="view pview">
+      <div class="card">
+        <h2>Trip history &amp; profile</h2>
+        <div id="tripHistory"><div class="empty">No trips recorded yet</div></div>
+      </div>
+      <div class="card"><h2>Notifications</h2><div class="sub">Destination alerts: on · Audio + LED assist: on</div></div>
+    </div>
+
+    <!-- CONDUCTOR VIEW -->
+    <div id="c-dash" class="view cview">
+      <div class="card" style="text-align:center">
+        <h2 style="text-align:left">Conductor wristband</h2>
+        <div class="wrist">
+          <div class="face idle" id="wristFace">✋</div>
+          <div id="wristLabel" class="sub">Waiting for boarding</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div><div class="sub">Live paid count</div><div class="count" id="paidCount">0/0</div></div>
+          <button class="ghost small" id="btnReset">Reset shift</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Entrance verification log</h2>
+        <div id="condLog"><div class="empty">No entries yet</div></div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="tabs-bottom" id="passTabs">
+    <button data-tab="p-home" class="active"><span class="ic">🏠</span>Home</button>
+    <button data-tab="p-journey"><span class="ic">🗺️</span>Journey</button>
+    <button data-tab="p-wallet"><span class="ic">👛</span>Wallet</button>
+    <button data-tab="p-rfid"><span class="ic">💳</span>RFID</button>
+    <button data-tab="p-trips"><span class="ic">🧾</span>Trips</button>
+  </div>
+</div>
+
+<div class="overlay" id="boardSheet">
+  <div class="sheet">
+    <h3>Board the bus</h3>
+    <div class="sub">Select a payment method at the entrance unit</div>
+    <div class="paymethod">
+      <button data-pay="phone"><span class="ic">📱</span>Smartphone / UPI</button>
+      <button data-pay="rfid"><span class="ic">💳</span>RFID card</button>
+      <button data-pay="cash"><span class="ic">💵</span>Exact cash</button>
+    </div>
+    <div id="payHint" class="hint">Tap a method to simulate entrance verification.</div>
+    <div class="row" style="margin-top:16px;gap:10px">
+      <button class="ghost" style="flex:1" id="btnCancelBoard">Cancel</button>
+      <button class="primary" style="flex:1" id="btnConfirmBoard" disabled>Verify &amp; board</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const stops = ["Karunamoyee","City Centre","Technopolis","Infinity Benchmark","Wipro More","DLF IT Park","Webel Bhavan"];
+let state = {
+  wallet: 250, rfid: 150, cash: 0,
+  onBoard: 0, paid: 0, boarded:false, currentStop: -1,
+  tx: [], rfidLog: [], trips: [], condLog: [], pendingMethod:null
+};
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+
+function money(n){return "₹"+n.toLocaleString("en-IN");}
+
+function render(){
+  $("#walletBalHome").textContent = money(state.wallet);
+  $("#walletBalMain").textContent = money(state.wallet);
+  $("#rfidBalHome").textContent = money(state.rfid);
+  $("#rfidBalMain").textContent = money(state.rfid);
+  $("#cashCount").textContent = state.cash + " exact-cash trip" + (state.cash===1?"":"s") + " this session";
+  $("#paidCount").textContent = state.paid + "/" + state.onBoard;
+
+  const pill = $("#boardStatusPill");
+  if(state.boarded){ pill.className="status-pill paid"; pill.innerHTML='<span class="dot"></span> Boarded &amp; verified'; }
+  else { pill.className="status-pill idle"; pill.innerHTML='<span class="dot"></span> Not boarded'; }
+
+  $("#btnBoard").disabled = state.boarded;
+  $("#btnNextStop").disabled = !state.boarded || state.currentStop>=stops.length-1;
+
+  // stop list
+  $("#stopList").innerHTML = stops.map((s,i)=>{
+    const cls = i<state.currentStop?"done":(i===state.currentStop?"now":"");
+    return `<li class="${cls}"><span class="marker"></span>${s}${i===state.currentStop?" — next stop":""}</li>`;
+  }).join("");
+
+  const led = $("#ledBox");
+  if(!state.boarded){ led.innerHTML = "STANDING BY<span class='small'>Board the bus to start journey assist</span>"; }
+  else if(state.currentStop>=stops.length-1){ led.innerHTML = "TERMINUS REACHED<span class='small'>Thank you for riding</span>"; }
+  else { led.innerHTML = "NEXT STOP: "+stops[state.currentStop].toUpperCase()+"<span class='small'>🔊 audio announcement · app alert sent</span>"; }
+
+  // transactions
+  $("#txList").innerHTML = state.tx.length? state.tx.slice().reverse().map(t=>
+    `<div class="tx"><span>${t.label}</span><span class="amt ${t.amt>=0?'plus':'minus'}">${t.amt>=0?'+':''}${money(t.amt)}</span></div>`).join("") : '<div class="empty">No transactions yet</div>';
+
+  $("#rfidLog").innerHTML = state.rfidLog.length? state.rfidLog.slice().reverse().map(t=>
+    `<div class="tx"><span>${t.label}</span><span class="amt ${t.amt>=0?'plus':'minus'}">${t.amt>=0?'+':''}${money(t.amt)}</span></div>`).join("") : '<div class="empty">No card activity yet</div>';
+
+  $("#tripHistory").innerHTML = state.trips.length? state.trips.slice().reverse().map(t=>
+    `<div class="logrow"><span>${t.method} · ${t.time}</span><span class="badge ${t.status}">${t.status}</span></div>`).join("") : '<div class="empty">No trips recorded yet</div>';
+
+  $("#condLog").innerHTML = state.condLog.length? state.condLog.slice().reverse().map(t=>
+    `<div class="logrow"><span>Entry #${t.n} · ${t.method}</span><span class="badge ${t.status}">${t.status}</span></div>`).join("") : '<div class="empty">No entries yet</div>';
+}
+
+function nowTime(){ return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+
+// bottom tabs (passenger)
+$$(".tabs-bottom button").forEach(b=>b.addEventListener("click",()=>{
+  $$(".tabs-bottom button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  $$(".pview").forEach(v=>v.classList.remove("active"));
+  $("#"+b.dataset.tab).classList.add("active");
+}));
+
+// mode switch
+$("#modePass").addEventListener("click",()=>{
+  $("#modePass").classList.add("active"); $("#modeCond").classList.remove("active");
+  $$(".cview").forEach(v=>v.classList.remove("active"));
+  $("#passTabs").style.display="flex";
+  $$(".pview").forEach(v=>v.classList.remove("active"));
+  document.querySelector(".tabs-bottom button.active")?.click() || $("#p-home").classList.add("active");
+  $("#p-home").classList.add("active");
+});
+$("#modeCond").addEventListener("click",()=>{
+  $("#modeCond").classList.add("active"); $("#modePass").classList.remove("active");
+  $$(".pview").forEach(v=>v.classList.remove("active"));
+  $("#passTabs").style.display="none";
+  $$(".cview").forEach(v=>v.classList.add("active"));
+});
+
+// boarding sheet
+$("#btnBoard").addEventListener("click",()=>{ $("#boardSheet").classList.add("show"); });
+$("#btnCancelBoard").addEventListener("click",()=>{ $("#boardSheet").classList.remove("show"); resetSheet(); });
+function resetSheet(){ state.pendingMethod=null; $$(".paymethod button").forEach(b=>b.classList.remove("sel")); $("#btnConfirmBoard").disabled=true; $("#payHint").textContent="Tap a method to simulate entrance verification."; }
+
+$$(".paymethod button").forEach(b=>b.addEventListener("click",()=>{
+  $$(".paymethod button").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");
+  state.pendingMethod = b.dataset.pay;
+  const fare = 20;
+  if(b.dataset.pay==="phone"){
+    $("#payHint").textContent = state.wallet>=fare ? `Wallet balance sufficient. Fare ₹${fare} will be deducted.` : "Insufficient wallet balance — top up first.";
+    $("#btnConfirmBoard").disabled = state.wallet<fare;
+  } else if(b.dataset.pay==="rfid"){
+    $("#payHint").textContent = state.rfid>=fare ? `RFID balance sufficient. Fare ₹${fare} will be deducted.` : "Insufficient RFID balance — top up first.";
+    $("#btnConfirmBoard").disabled = state.rfid<fare;
+  } else {
+    $("#payHint").textContent = `Exact cash ₹${fare} will be deposited into the secure cash unit.`;
+    $("#btnConfirmBoard").disabled = false;
+  }
+}));
+
+$("#btnConfirmBoard").addEventListener("click",()=>{
+  const fare=20, method=state.pendingMethod;
+  let paidOk = true;
+  if(method==="phone"){ state.wallet-=fare; state.tx.push({label:"Bus fare · Salt Lake Sec V",amt:-fare}); }
+  if(method==="rfid"){ state.rfid-=fare; state.rfidLog.push({label:"Bus fare tap",amt:-fare}); }
+  if(method==="cash"){ state.cash+=1; }
+  state.boarded=true; state.onBoard+=1; if(paidOk) state.paid+=1; state.currentStop=0;
+  const label = method==="phone"?"Smartphone/UPI":method==="rfid"?"RFID card":"Exact cash";
+  state.trips.push({method:label, time:nowTime(), status:"paid"});
+  state.condLog.push({n:state.onBoard, method:label, status: paidOk?"paid":"unpaid"});
+  triggerWristband(paidOk);
+  $("#boardSheet").classList.remove("show"); resetSheet();
+  render();
+});
+
+$("#btnNextStop").addEventListener("click",()=>{
+  if(state.currentStop<stops.length-1){ state.currentStop++; render(); }
+});
+
+$("#btnReset").addEventListener("click",()=>{
+  state.onBoard=0; state.paid=0; state.condLog=[]; render();
+  $("#wristFace").className="face idle"; $("#wristFace").textContent="✋"; $("#wristLabel").textContent="Waiting for boarding";
+});
+
+$$("[data-topup]").forEach(b=>b.addEventListener("click",()=>{
+  const amt = +b.dataset.topup; state.wallet+=amt; state.tx.push({label:"UPI top-up",amt:amt}); render();
+}));
+$$("[data-rfidtopup]").forEach(b=>b.addEventListener("click",()=>{
+  const amt = +b.dataset.rfidtopup; state.rfid+=amt; state.rfidLog.push({label:"RFID top-up",amt:amt}); render();
+}));
+
+function triggerWristband(paidOk){
+  const face=$("#wristFace"), label=$("#wristLabel");
+  face.className = "face " + (paidOk?"paid":"unpaid");
+  face.textContent = paidOk?"✅":"⚠️";
+  label.textContent = paidOk ? "Green · 1 vibration — entry verified" : "Red · 2 vibrations — checking required";
+  setTimeout(()=>{ face.className="face idle"; face.textContent="✋"; label.textContent="Waiting for boarding"; },2200);
+}
+
+render();
+</script>
+</body>
+</html>
